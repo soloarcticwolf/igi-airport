@@ -1,0 +1,167 @@
+.igi-hero {
+  position: relative;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 3rem 0 4.5rem;
+}
+
+.igi-hero-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 28, 44, 0.15) 0%, rgba(11, 28, 44, 0.55) 50%, var(--sky-deep) 100%),
+    linear-gradient(160deg, #0e2438 0%, #1a4a6a 35%, #0b1c2c 70%, #152838 100%);
+}
+
+.igi-hero-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(62, 198, 224, 0.5), transparent);
+  animation: horizon-glow 5s ease-in-out infinite;
+}
+
+.igi-hero-horizon::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+  height: 120px;
+  background: radial-gradient(ellipse at center bottom, rgba(62, 198, 224, 0.2), transparent 70%);
+}
+
+.igi-hero-plane {
+  position: absolute;
+  width: 48px;
+  height: 8px;
+  background: var(--cloud);
+  border-radius: 2px;
+  top: 28%;
+  left: -10%;
+  opacity: 0.7;
+  animation: plane-fly 18s linear infinite;
+  box-shadow: -18px 0 0 -2px rgba(232, 241, 247, 0.35);
+}
+
+.igi-hero-plane::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 3px;
+  background: var(--cloud);
+  top: -6px;
+  left: 12px;
+  transform: rotate(-25deg);
+}
+
+.igi-hero-plane::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 3px;
+  background: var(--cloud);
+  bottom: -5px;
+  left: 14px;
+  transform: rotate(22deg);
+}
+
+.igi-hero-runway {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 35%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 40px,
+      rgba(240, 199, 94, 0.15) 40px,
+      rgba(240, 199, 94, 0.15) 52px
+    ),
+    linear-gradient(180deg, transparent, rgba(8, 18, 28, 0.85));
+  transform: perspective(500px) rotateX(55deg);
+  transform-origin: center top;
+  animation: runway-scroll 12s linear infinite;
+}
+
+@keyframes plane-fly {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+  to {
+    transform: translateX(120vw) translateY(-40px);
+  }
+}
+
+@keyframes horizon-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes runway-scroll {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 92px 0, 0 0;
+  }
+}
+
+.igi-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  animation: hero-in 0.85s ease-out both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.igi-hero-code {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.igi-hero-brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 11vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.igi-hero-lead {
+  margin: 1.2rem 0 0;
+  max-width: 32rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.igi-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}

@@ -1,0 +1,56 @@
+:root {
+  --sky-deep: #0b1c2c;
+  --sky-mid: #16324a;
+  --sky-light: #2a5a7a;
+  --cloud: #e8f1f7;
+  --muted: #9bb4c7;
+  --accent: #3ec6e0;
+  --accent-warm: #f0c75e;
+  --surface: rgba(14, 32, 48, 0.92);
+  --line: rgba(232, 241, 247, 0.14);
+  --font-display: "Syne", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  --header-h: 4.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--cloud);
+  background: var(--sky-deep);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
